@@ -6,6 +6,7 @@ from invitation.forms import WeddingGuestForm
 def invitationview(request):
     form = WeddingGuestForm(request.POST or None)
 
+
     context = {
         'form': form
     }
