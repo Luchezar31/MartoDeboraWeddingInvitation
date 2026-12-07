@@ -8,129 +8,137 @@
     <title>Мартин & Дебора — Сватбена покана</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Great+Vibes&display=swap"
+          rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}"/>
     <script src="{% static 'js/invitation.js' %}" defer></script>
     <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <main class="desktop-wrapper">
-  <div class="phone-frame">
-    <div class="scroll-container" id="scroll-container">
+    <div class="phone-frame">
+        <div class="scroll-container" id="scroll-container">
 
-      
-      <section class="screen cover-screen">
-        <div class="hero-content">
-          <h1 class="names">
-            Мартин
-            <span class="and-text">— И —</span>
-            Дебора
-          </h1>
+
+            <section class="screen cover-screen">
+                <div class="hero-content">
+                    <h1 class="names">
+                        Мартин
+                        <span class="and-text">— И —</span>
+                        Дебора
+                    </h1>
+                </div>
+                <button type="button" class="scroll-down" data-scroll-next aria-label="Превърти надолу">
+                    <span>ПЛЪЗНИ НАДОЛУ</span>
+                    <span class="arrow" aria-hidden="true">↓</span>
+                </button>
+            </section>
+
+
+            <section class="screen save-the-date-screen">
+                <p class="intro-text">
+                    За нас, Дебора и Мартин,<br>
+                    12.06.2027 г. – денят на нашата сватба – ще бъде един от най-щастливите дни в живота ни.
+                    Затова искаме най-близките ни хора, всички онези, които обичаме и които ни обичат, да бъдат до нас в
+                    този специален ден.
+                </p>
+                <div class="save-the-date-graphic">
+                    <h2>SAVE</h2>
+                    <span class="script-the">the</span>
+                    <h2>DATE</h2>
+                </div>
+                <time class="date-large" datetime="2026-06-18">12/06/2027</time>
+            </section>
+
+
+            <section class="screen invite-screen">
+                <div class="photo-grid">
+                    <div class="photo photo-left" role="img" aria-label="Снимка на младоженците"></div>
+                    <div class="photo photo-right" role="img" aria-label="Снимка на младоженците"></div>
+                </div>
+                <div class="invite-content">
+                    <span class="script-title">Скъпи</span>
+                    <h3 class="gold-subtitle">Роднини и приятели</h3>
+                    <p>Каним Ви да бъдете гости на сватбеното ни тържество и да споделите с нас нашия прекрасен
+                        празник.</p>
+                </div>
+            </section>
+
+
+            <section class="screen location-screen">
+                <h2 class="section-title">ЛОКАЦИЯ</h2>
+                <div class="location-card">
+                    <div class="location-img" role="img" aria-label="Casa dell'Eleganza Hotel"></div>
+                    <h3>Casa dell'Eleganza Hotel</h3>
+                    <p>ул. „Бяло море“, 9649 Кранево<br>България</p>
+                    <a href="https://www.google.com/maps/place/Casa+dell'Eleganza+Hotel/@43.3414231,28.0652559,16z/data=!4m10!3m9!1s0x40a4fc6d219dba25:0x1cb55dbad5aed6a5!5m3!1s2026-12-08!4m1!1i2!8m2!3d43.341427!4d28.067235!16s%2Fg%2F11z0xvdfv9?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
+                       class="btn-map" target="_blank" rel="noopener">ВИЖ НА КАРТАТА</a>
+                </div>
+            </section>
+
+
+            <section class="screen program-screen">
+                <h2 class="section-title">ПРОГРАМА</h2>
+                <ol class="timeline">
+                    <li class="timeline-event right">
+                        <span class="icon" aria-hidden="true">🥂</span>
+                        <div class="event-details">
+                            <time class="time">16:30 Ч</time>
+                            <p>Добре дошли в комплекс Black Sea Rama</p>
+                        </div>
+                    </li>
+                    <li class="timeline-event left">
+                        <span class="icon" aria-hidden="true">💍</span>
+                        <div class="event-details">
+                            <time class="time">17:00 Ч</time>
+                            <p>Нашето „завинаги“ започва с безкрайния морски хоризонт на амфитеатъра</p>
+                        </div>
+                    </li>
+                    <li class="timeline-event right">
+                        <span class="icon" aria-hidden="true">🎉</span>
+                        <div class="event-details">
+                            <time class="time">17:30 Ч</time>
+                            <p>Ще приемем Вашите поздравления, ще се снимаме за спомен и ще преглътнем сълзите от щастие
+                                с чаша пенливо вино</p>
+                        </div>
+                    </li>
+                    <li class="timeline-event left">
+                        <span class="icon" aria-hidden="true">🍽️</span>
+                        <div class="event-details">
+                            <time class="time">18:30 Ч</time>
+                            <p>Празничната вечеря</p>
+                        </div>
+                    </li>
+                    <li class="timeline-event right">
+                        <span class="icon" aria-hidden="true">💃</span>
+                        <div class="event-details">
+                            <time class="time">20:00 Ч</time>
+                            <p>Първи танц и парти до зори</p>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+
+            <section class="screen countdown-screen">
+                <div class="timer-overlay" id="countdown" data-target="2027-06-18T17:00:00+03:00">
+                    <div class="timer-item"><span class="number" data-unit="days">00</span><span
+                            class="label">Дни</span></div>
+                    <div class="timer-item"><span class="number" data-unit="hours">00</span><span
+                            class="label">Часа</span></div>
+                    <div class="timer-item"><span class="number" data-unit="minutes">00</span><span
+                            class="label">Минути</span></div>
+                    <div class="timer-item"><span class="number" data-unit="seconds">00</span><span class="label">Секунди</span>
+                    </div>
+                    <p class="timer-tagline" data-tagline>...и ние ще сме женени!</p>
+                </div>
+            </section>
+
+
+            {% include 'form.html' %}
+
         </div>
-        <button type="button" class="scroll-down" data-scroll-next aria-label="Превърти надолу">
-          <span>ПЛЪЗНИ НАДОЛУ</span>
-          <span class="arrow" aria-hidden="true">↓</span>
-        </button>
-      </section>
-
-      
-      <section class="screen save-the-date-screen">
-        <p class="intro-text">
-          За нас, Дебора и Мартин,<br>
-          18.06.2026 г. – денят на нашата сватба – ще бъде един от най-щастливите дни в живота ни.
-          Затова искаме най-близките ни хора, всички онези, които обичаме и които ни обичат, да бъдат до нас в този специален ден.
-        </p>
-        <div class="save-the-date-graphic">
-          <h2>SAVE</h2>
-          <span class="script-the">the</span>
-          <h2>DATE</h2>
-        </div>
-        <time class="date-large" datetime="2026-06-18">18/06/2026</time>
-      </section>
-
-      
-      <section class="screen invite-screen">
-        <div class="photo-grid">
-          <div class="photo photo-left" role="img" aria-label="Снимка на младоженците"></div>
-          <div class="photo photo-right" role="img" aria-label="Снимка на младоженците"></div>
-        </div>
-        <div class="invite-content">
-          <span class="script-title">Скъпи</span>
-          <h3 class="gold-subtitle">Роднини и приятели</h3>
-          <p>Каним Ви да бъдете гости на сватбеното ни тържество и да споделите с нас нашия прекрасен празник.</p>
-        </div>
-      </section>
-
-      
-      <section class="screen location-screen">
-        <h2 class="section-title">ЛОКАЦИЯ</h2>
-        <div class="location-card">
-          <div class="location-img" role="img" aria-label="BlackSeaRama Golf & Villas"></div>
-          <h3>BlackSeaRama<br>Golf & Villas</h3>
-          <p>Tabliata District, 9600 Балчик,<br>България</p>
-          <a href="https://www.google.com/maps/search/?api=1&query=Eco+Therma+Village+Kranevo"
-             class="btn-map" target="_blank" rel="noopener">ВИЖ НА КАРТАТА</a>
-        </div>
-      </section>
-
-      
-      <section class="screen program-screen">
-        <h2 class="section-title">ПРОГРАМА</h2>
-        <ol class="timeline">
-          <li class="timeline-event right">
-            <span class="icon" aria-hidden="true">🥂</span>
-            <div class="event-details">
-              <time class="time">16:30 Ч</time>
-              <p>Добре дошли в комплекс Black Sea Rama</p>
-            </div>
-          </li>
-          <li class="timeline-event left">
-            <span class="icon" aria-hidden="true">💍</span>
-            <div class="event-details">
-              <time class="time">17:00 Ч</time>
-              <p>Нашето „завинаги“ започва с безкрайния морски хоризонт на амфитеатъра</p>
-            </div>
-          </li>
-          <li class="timeline-event right">
-            <span class="icon" aria-hidden="true">🎉</span>
-            <div class="event-details">
-              <time class="time">17:30 Ч</time>
-              <p>Ще приемем Вашите поздравления, ще се снимаме за спомен и ще преглътнем сълзите от щастие с чаша пенливо вино</p>
-            </div>
-          </li>
-          <li class="timeline-event left">
-            <span class="icon" aria-hidden="true">🍽️</span>
-            <div class="event-details">
-              <time class="time">18:30 Ч</time>
-              <p>Празничната вечеря</p>
-            </div>
-          </li>
-          <li class="timeline-event right">
-            <span class="icon" aria-hidden="true">💃</span>
-            <div class="event-details">
-              <time class="time">20:00 Ч</time>
-              <p>Първи танц и парти до зори</p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      
-      <section class="screen countdown-screen">
-        <div class="timer-overlay" id="countdown" data-target="2027-06-18T17:00:00+03:00">
-          <div class="timer-item"><span class="number" data-unit="days">00</span><span class="label">Дни</span></div>
-          <div class="timer-item"><span class="number" data-unit="hours">00</span><span class="label">Часа</span></div>
-          <div class="timer-item"><span class="number" data-unit="minutes">00</span><span class="label">Минути</span></div>
-          <div class="timer-item"><span class="number" data-unit="seconds">00</span><span class="label">Секунди</span></div>
-          <p class="timer-tagline" data-tagline>...и ние ще сме женени!</p>
-        </div>
-      </section>
-
-      
-      {% include 'form.html' %}
-
     </div>
-  </div>
 </main>
 </body>
 </html>

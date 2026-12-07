@@ -219,8 +219,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .screen { padding-inline: max(24px, env(safe-area-inset-left)); }
 
   .timeline::before { left: 20px; }
-  .timeline-event { width: 100%; left: 0; padding: 10px 15px 10px 45px; }
-  .timeline-event.left, .timeline-event.right { text-align: left; left: 0; }
+  .timeline-event,.timeline-event.left, .timeline-event.right { width: 100%; left: 0;text-align:left; padding: 10px 15px 10px 45px; }
   .timeline-event.left .icon, .timeline-event.right .icon { left: 5px; right: auto; }
 }
 
