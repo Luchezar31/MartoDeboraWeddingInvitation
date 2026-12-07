@@ -4,6 +4,6 @@ from invitation.models import WeddingGuest
 
 
 @admin.register(WeddingGuest)
-class WeddingGuestAndmin(admin.ModelAdmin):
+class WeddingGuestAdmin(admin.ModelAdmin):
     pass
 

@@ -1,11 +1,5 @@
-
-
 from django import forms
 
-from invitation.models import WeddingGuest
-
-
-from django import forms
 from .models import WeddingGuest
 
 class WeddingGuestForm(forms.ModelForm):

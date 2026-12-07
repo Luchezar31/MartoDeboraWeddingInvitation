@@ -14,7 +14,7 @@
           <p class="error" role="alert">{{ form.non_field_errors.0 }}</p>
         {% endif %}
         {% for field in form %}
-        <div class="form-field" {% if field.name == "dietary-field" %} id="dietary-field" {% endif %}>
+        <div class="form-field" {% if field.name == "dietary_restrictions" %} id="dietary-field" {% endif %}>
           <label for="{{field.id_for_label }}">{{ field.label }}</label>
           {{ field }}
           {% if field.errors %}<span class="error" role="alert">{{ field.errors.0 }}</span>{% endif %}

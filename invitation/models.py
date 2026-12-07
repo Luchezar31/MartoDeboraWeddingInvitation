@@ -10,15 +10,18 @@ class WeddingGuest(models.Model):
         max_length=25,
     )
 
-    attending = models.BooleanField(
+    attending = models.CharField(
         blank=False,
         null=True,
         choices=AttendingTextChoices.choices,
-        default=AttendingTextChoices.PENDING,
     )
 
     dietary_restrictions = models.TextField(
         blank=True,
-        null=True
+        default='',
     )
-   
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
