@@ -33,7 +33,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding: 20px;
 }
 
-/* Phone frame (desktop only) */
 .phone-frame {
   width: 390px;
   height: min(780px, calc(100dvh - 40px));
@@ -48,7 +47,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   height: 100%;
   border-radius: 32px;
   overflow-y: auto;
-  scroll-snap-type: y mandatory;
+  scroll-snap-type: y proximity;
   scroll-behavior: smooth;
   overscroll-behavior: contain;
   scrollbar-width: none;
@@ -60,7 +59,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   width: 100%;
   min-height: 100cqh;
   scroll-snap-align: start;
-  scroll-snap-stop: always;
   background-color: var(--screen-bg);
   position: relative;
   display: flex;
@@ -71,7 +69,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding: 40px 24px;
 }
 
-/* 1. Cover */
+
 .cover-screen {
   background:
     linear-gradient(rgb(0 0 0 / .2), rgb(0 0 0 / .2)),
@@ -106,7 +104,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes rise { from { opacity: 0; translate: 0 16px; } }
 @keyframes bob { 50% { translate: 0 5px; } }
 
-/* 2. Save the date */
+
 .save-the-date-screen { justify-content: center; gap: 30px; }
 .intro-text { font-size: 1.05rem; line-height: 1.55; color: #5a5247; text-wrap: pretty; }
 .save-the-date-graphic h2 {
@@ -119,7 +117,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .script-the { font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: var(--accent); display: block; }
 .date-large { font-size: 2rem; letter-spacing: 4px; color: var(--accent); }
 
-/* 3. Invite */
+
 .invite-screen { justify-content: center; gap: 28px; }
 .photo-grid { display: flex; width: 100%; height: min(280px, 40cqh); gap: 8px; }
 .photo { flex: 1; background-size: cover; background-position: center; border-radius: 4px; }
@@ -129,7 +127,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .gold-subtitle { font-size: 1.4rem; font-weight: 400; letter-spacing: 2px; margin-bottom: 12px; color: var(--accent-dark); }
 .invite-content p { font-size: 1.05rem; line-height: 1.5; text-wrap: balance; }
 
-/* 4. Location */
+
 .location-screen { justify-content: center; gap: 12px; }
 .section-title { font-size: 1.8rem; letter-spacing: 5px; color: var(--accent-dark); font-weight: 300; }
 .location-card { width: 100%; }
@@ -156,7 +154,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   &:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 3px; }
 }
 
-/* 5. Program */
+
 .program-screen { justify-content: flex-start; gap: 12px; }
 .timeline { list-style: none; position: relative; width: 100%; margin-top: 16px; }
 .timeline::before {
@@ -185,7 +183,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .timeline-event.right .icon { left: -15px; }
 .timeline-event .time { font-size: 1.15rem; color: var(--accent-dark); letter-spacing: 2px; display: block; }
 
-/* 6. Countdown */
+
 .countdown-screen {
   background:
     linear-gradient(rgb(0 0 0 / .4), rgb(0 0 0 / .4)),
@@ -204,7 +202,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .timer-item .label { font-size: 1rem; letter-spacing: 1px; opacity: .9; }
 .timer-tagline { font-style: italic; font-size: 1.2rem; margin-top: 20px; }
 
-/* 7. RSVP */
+
 .rsvp-screen { justify-content: center; gap: 20px; padding-bottom: 56px; }
 .rsvp-heading { font-size: 1.25rem; letter-spacing: 1px; color: var(--accent-dark); text-wrap: balance; }
 .rsvp-subtext { font-size: 0.95rem; margin: 15px 0; line-height: 1.4; }
@@ -212,7 +210,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .contacts a { text-decoration: none; border-bottom: 1px solid var(--line); }
 .footer-tag { position: absolute; bottom: 15px; font-size: 0.75rem; opacity: .6; }
 
-/* Mobile: full-screen */
+
 @media (max-width: 480px) {
   body { display: block; }
   .desktop-wrapper { padding: 0; min-height: 100dvh; }
@@ -226,7 +224,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .timeline-event.left .icon, .timeline-event.right .icon { left: 5px; right: auto; }
 }
 
+.js .screen:not(.cover-screen) > * {
+  opacity: 0;
+  translate: 0 28px;
+  transition: opacity .9s ease, translate .9s cubic-bezier(.2, .7, .2, 1);
+}
+.js .screen.is-visible:not(.cover-screen) > * {
+  opacity: 1;
+  translate: 0 0;
+}
+.js .screen.is-visible > :nth-child(2) { transition-delay: .15s; }
+.js .screen.is-visible > :nth-child(3) { transition-delay: .3s; }
+
+
 @media (prefers-reduced-motion: reduce) {
   .scroll-container { scroll-behavior: auto; }
   .names, .scroll-down .arrow { animation: none; }
+  .js .screen:not(.cover-screen) > * { opacity: 1; translate: 0 0; transition: none; }
 }

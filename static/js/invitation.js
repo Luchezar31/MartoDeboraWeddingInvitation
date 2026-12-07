@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  // Countdown
+ 
   const box = document.getElementById('countdown');
   if (box) {
     const target = new Date(box.dataset.target).getTime();
@@ -28,12 +28,11 @@
     }
   }
 
-  // "Scroll down" button -> next screen
   document.querySelector('[data-scroll-next]')?.addEventListener('click', (e) => {
     e.currentTarget.closest('.screen').nextElementSibling?.scrollIntoView({ behavior: 'smooth' });
   });
 
-  // RSVP form
+
   const form = document.getElementById('rsvp-form');
   if (form) {
     const select = form.querySelector('select');
@@ -52,4 +51,14 @@
       btn.textContent = 'ИЗПРАЩАНЕ...';
     });
   }
+
+ const scroller = document.getElementById('scroll-container');
+  if (scroller && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.classList.toggle('is-visible', e.isIntersecting));
+    }, { root: scroller, threshold: 0.25 });
+    scroller.querySelectorAll('.screen').forEach((s) => io.observe(s));
+  }
+
+
 })();
