@@ -19,9 +19,14 @@
         <div class="scroll-container" id="scroll-container">
 
 
-            <section class="screen cover-screen">
+            <section class="screen cover-screen" data-cover>
+                <video class="cover-video" data-cover-video muted loop playsinline preload="auto"
+                       aria-hidden="true">
+                    <source src="{% static 'video/cover.mp4' %}" type="video/mp4">
+                </video>
                 <div class="hero-content">
                     <h1 class="names">
+                        <span class="names-intro">Сватбата на</span>
                         Мартин
                         <span class="and-text">— И —</span>
                         Дебора

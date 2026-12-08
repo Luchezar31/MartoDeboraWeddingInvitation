@@ -2,6 +2,21 @@
     'use strict';
 
 
+    const cover = document.querySelector('[data-cover]');
+    const video = cover?.querySelector('[data-cover-video]');
+    if (video && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const INTRO_MS = 2000;
+        const play = () => {
+            video.muted = true;
+            video.play().catch(() => {
+                cover.addEventListener('click', () => video.play().catch(() => {}), {once: true});
+            });
+        };
+
+        video.addEventListener('playing', () => cover.classList.add('is-playing'), {once: true});
+        setTimeout(play, INTRO_MS);
+    }
+
     const box = document.getElementById('countdown');
     if (box) {
         const target = new Date(box.dataset.target).getTime();
@@ -90,7 +105,7 @@
             const to = from >= max - 2 ? 0 : Math.min(from + second.offsetLeft - first.offsetLeft, max);
             let begin;
 
-            carousel.style.scrollSnapType = 'none'; // иначе snap накъсва движението
+            carousel.style.scrollSnapType = 'none';
             const step = (now) => {
                 begin ??= now;
                 const t = Math.min((now - begin) / DURATION, 1);
