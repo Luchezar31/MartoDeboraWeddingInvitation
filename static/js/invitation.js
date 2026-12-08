@@ -62,5 +62,45 @@
     scroller.querySelectorAll('.screen').forEach((s) => io.observe(s));
   }
 
+    const carousel = document.querySelector('[data-carousel]');
+    if (carousel && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const DURATION = 1500;
+    const PAUSE = 3000;
+    let timer, frame;
 
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+
+    const stop = () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      carousel.style.scrollSnapType = '';
+    };
+
+    const start = () => { stop(); timer = setTimeout(next, PAUSE); };
+
+    const next = () => {
+      const [first, second] = carousel.children;
+      if (!second) return;
+      const from = carousel.scrollLeft;
+      const max = carousel.scrollWidth - carousel.clientWidth;
+      const to = from >= max - 2 ? 0 : Math.min(from + second.offsetLeft - first.offsetLeft, max);
+      let begin;
+
+      carousel.style.scrollSnapType = 'none'; // иначе snap накъсва движението
+      const step = (now) => {
+        begin ??= now;
+        const t = Math.min((now - begin) / DURATION, 1);
+        carousel.scrollLeft = from + (to - from) * ease(t);
+        if (t < 1) frame = requestAnimationFrame(step);
+        else start();
+      };
+      frame = requestAnimationFrame(step);
+    };
+
+    carousel.addEventListener('touchstart', stop, { passive: true });
+    carousel.addEventListener('touchend', start);
+    carousel.addEventListener('touchcancel', start);
+    carousel.addEventListener('wheel', start, { passive: true });
+    start();
+  }
 })();

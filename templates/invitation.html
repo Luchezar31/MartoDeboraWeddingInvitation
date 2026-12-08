@@ -51,9 +51,9 @@
 
 
             <section class="screen invite-screen">
-                <div class="photo-grid">
-                    <div class="photo photo-left" role="img" aria-label="Снимка на младоженците"></div>
-                    <div class="photo photo-right" role="img" aria-label="Снимка на младоженците"></div>
+                <div class="photo-grid" data-carousel tabindex="0" role="region" aria-label="Снимки на младоженците">
+                    <div class="photo photo-left" role="img" aria-label="Снимка 1"></div>
+                    <div class="photo photo-right" role="img" aria-label="Снимка 2"></div>
                 </div>
                 <div class="invite-content">
                     <span class="script-title">Скъпи</span>
@@ -81,11 +81,11 @@
 
                 <ol class="timeline">
                     {% for event in events %}
-                    <li class="timeline-event">
-                        <time class="time">{{ event.time}}</time>
-                        <span class="icon" aria-hidden="true">{{ event.icon }}</span>
-                        <p>{{ event.text }}</p>
-                    </li>
+                        <li class="timeline-event">
+                            <time class="time">{{ event.time }}</time>
+                            <span class="icon" aria-hidden="true">{{ event.icon }}</span>
+                            <p>{{ event.text }}</p>
+                        </li>
                     {% endfor %}
                 </ol>
 
