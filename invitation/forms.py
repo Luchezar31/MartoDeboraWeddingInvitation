@@ -11,12 +11,19 @@ class WeddingGuestForm(forms.ModelForm):
     )
 
 
+    def clean_full_name(self):
+
+        full_name = self.cleaned_data.get('full_name').strip()
+        if WeddingGuest.objects.filter(full_name__iexact=full_name).exists():
+            raise forms.ValidationError('Вече сте записан! Благодаря ви')
+
+        return full_name
+
     class Meta:
         model = WeddingGuest
         fields = ('full_name', 'attending', 'dietary_restrictions')
         labels = {
             'full_name': 'Вашето име',
-
             'dietary_restrictions': 'Хранителни предпочитания',
         }
         widgets = {

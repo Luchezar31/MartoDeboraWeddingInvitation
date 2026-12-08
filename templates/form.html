@@ -1,13 +1,13 @@
-<section class="screen rsvp-screen">
+<section class="screen rsvp-screen" id="rsvp">
     <div class="rsvp-content">
-        <p class="rsvp-heading">Моля потвърдете присъствието си до 30.03.2027.</p>
+        {% if not messages %}<p class="rsvp-heading">Моля потвърдете присъствието си до 30.03.2027.</p>{% endif %}
 
         {% if messages %}
             {% for message in messages %}
                 <p class="form-success" role="status">{{ message }}</p>
             {% endfor %}
         {% else %}
-            <form method="post" class="wedding-form" id="rsvp-form" novalidate>
+            <form method="post" action="{% url 'invitation' %}#rsvp" class="wedding-form" id="rsvp-form" novalidate>
                 {% csrf_token %}
 
                 {% if form.non_field_errors %}
@@ -37,7 +37,7 @@
             чуем!
         </p>
         <div class="contacts">
-            <p><strong>Дебора и Мартин:</strong> <a href="tel:+359894679567">0877/648477</a></p>
+            <p><strong>Дебора и Мартин:</strong> <a href="tel:+359877648477">0877/648477</a></p>
 
         </div>
     </div>
