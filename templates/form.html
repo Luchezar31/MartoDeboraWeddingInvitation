@@ -1,37 +1,45 @@
 <section class="screen rsvp-screen">
-  <div class="rsvp-content">
-    <p class="rsvp-heading">Моля потвърдете присъствието си до 30.03.2027.</p>
+    <div class="rsvp-content">
+        <p class="rsvp-heading">Моля потвърдете присъствието си до 30.03.2027.</p>
 
-    {% if messages %}
-      {% for message in messages %}
-        <p class="form-success" role="status">{{ message }}</p>
-      {% endfor %}
-    {% else %}
-      <form method="post" class="wedding-form" id="rsvp-form" novalidate>
-        {% csrf_token %}
+        {% if messages %}
+            {% for message in messages %}
+                <p class="form-success" role="status">{{ message }}</p>
+            {% endfor %}
+        {% else %}
+            <form method="post" class="wedding-form" id="rsvp-form" novalidate>
+                {% csrf_token %}
 
-        {% if form.non_field_errors %}
-          <p class="error" role="alert">{{ form.non_field_errors.0 }}</p>
+                {% if form.non_field_errors %}
+                    <p class="error" role="alert">{{ form.non_field_errors.0 }}</p>
+                {% endif %}
+                {% for field in form %}
+                {% if field.use_fieldset %}
+                    <fieldset class="form-field">
+                        <legend>{{ field.label }}</legend>
+                        {{ field }}
+                        {% if field.errors %}<span class="error" role="alert">{{ field.errors.0 }}</span>{% endif %}
+                    </fieldset>
+                {% else %}
+                    <div class="form-field" {% if field.name == "dietary_restrictions" %}id="dietary-field"{% endif %}>
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}<span class="error" role="alert">{{ field.errors.0 }}</span>{% endif %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+                <button type="submit" class="btn-submit">ИЗПРАТИ</button>
+            </form>
         {% endif %}
-        {% for field in form %}
-        <div class="form-field" {% if field.name == "dietary_restrictions" %} id="dietary-field" {% endif %}>
-          <label for="{{field.id_for_label }}">{{ field.label }}</label>
-          {{ field }}
-          {% if field.errors %}<span class="error" role="alert">{{ field.errors.0 }}</span>{% endif %}
+
+        <p class="rsvp-subtext">
+            Скъпи гости, ако сме пропуснали нещо или просто искате да попитате — свържете се с нас, ще се радваме да ви
+            чуем!
+        </p>
+        <div class="contacts">
+            <p><strong>Дебора и Мартин:</strong> <a href="tel:+359894679567">0877/648477</a></p>
+
         </div>
-        {%endfor%}
-    
-        <button type="submit" class="btn-submit">ИЗПРАТИ</button>
-      </form>
-    {% endif %}
-
-    <p class="rsvp-subtext">
-      Скъпи гости, ако сме пропуснали нещо или просто искате да попитате — свържете се с нас, ще се радваме да ви чуем!
-    </p>
-    <div class="contacts">
-      <p><strong>Дебора и Мартин:</strong> <a href="tel:+359894679567">0877/648477</a></p>
-
     </div>
-  </div>
-  <footer class="footer-tag">Lachezar</footer>
+    <footer class="footer-tag">Lachezar</footer>
 </section>
