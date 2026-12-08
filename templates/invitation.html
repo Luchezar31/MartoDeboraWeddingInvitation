@@ -12,7 +12,6 @@
           rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}"/>
     <script src="{% static 'js/invitation.js' %}" defer></script>
-    <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <main class="desktop-wrapper">
@@ -28,7 +27,7 @@
                         Дебора
                     </h1>
                 </div>
-                <button type="button" class="scroll-down" data-scroll-next aria-label="Превърти надолу">
+                <button type="button" class="scroll-down" data-scroll-next aria-label="Плъзни надолу">
                     <span>ПЛЪЗНИ НАДОЛУ</span>
                     <span class="arrow" aria-hidden="true">↓</span>
                 </button>
@@ -47,7 +46,7 @@
                     <span class="script-the">the</span>
                     <h2>DATE</h2>
                 </div>
-                <time class="date-large" datetime="2026-06-18">12/06/2027</time>
+                <time class="date-large" datetime="2027-06-12">12/06/2027</time>
             </section>
 
 
@@ -79,49 +78,22 @@
 
             <section class="screen program-screen">
                 <h2 class="section-title">ПРОГРАМА</h2>
+
                 <ol class="timeline">
-                    <li class="timeline-event right">
-                        <span class="icon" aria-hidden="true">🥂</span>
-                        <div class="event-details">
-                            <time class="time">16:30 Ч</time>
-                            <p>Добре дошли в комплекс Black Sea Rama</p>
-                        </div>
+                    {% for event in events %}
+                    <li class="timeline-event">
+                        <time class="time">{{ event.time}}</time>
+                        <span class="icon" aria-hidden="true">{{ event.icon }}</span>
+                        <p>{{ event.text }}</p>
                     </li>
-                    <li class="timeline-event left">
-                        <span class="icon" aria-hidden="true">💍</span>
-                        <div class="event-details">
-                            <time class="time">17:00 Ч</time>
-                            <p>Нашето „завинаги“ започва с безкрайния морски хоризонт на амфитеатъра</p>
-                        </div>
-                    </li>
-                    <li class="timeline-event right">
-                        <span class="icon" aria-hidden="true">🎉</span>
-                        <div class="event-details">
-                            <time class="time">17:30 Ч</time>
-                            <p>Ще приемем Вашите поздравления, ще се снимаме за спомен и ще преглътнем сълзите от щастие
-                                с чаша пенливо вино</p>
-                        </div>
-                    </li>
-                    <li class="timeline-event left">
-                        <span class="icon" aria-hidden="true">🍽️</span>
-                        <div class="event-details">
-                            <time class="time">18:30 Ч</time>
-                            <p>Празничната вечеря</p>
-                        </div>
-                    </li>
-                    <li class="timeline-event right">
-                        <span class="icon" aria-hidden="true">💃</span>
-                        <div class="event-details">
-                            <time class="time">20:00 Ч</time>
-                            <p>Първи танц и парти до зори</p>
-                        </div>
-                    </li>
+                    {% endfor %}
                 </ol>
+
             </section>
 
 
             <section class="screen countdown-screen">
-                <div class="timer-overlay" id="countdown" data-target="2027-06-18T17:00:00+03:00">
+                <div class="timer-overlay" id="countdown" data-target="2027-06-12T17:00:00+03:00">
                     <div class="timer-item"><span class="number" data-unit="days">00</span><span
                             class="label">Дни</span></div>
                     <div class="timer-item"><span class="number" data-unit="hours">00</span><span

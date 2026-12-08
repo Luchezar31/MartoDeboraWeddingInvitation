@@ -38,7 +38,7 @@
     const select = form.querySelector('select');
     const dietary = document.getElementById('dietary-field');
     const toggleDietary = () => {
-      const declined = ['False', 'false', 'NO'].includes(select.value);
+      const declined = ['NO'].includes(select.value);
       dietary.hidden = declined;
     };
     if (select && dietary) {
@@ -54,6 +54,8 @@
 
  const scroller = document.getElementById('scroll-container');
   if (scroller && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js');
+
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => e.target.classList.toggle('is-visible', e.isIntersecting));
     }, { root: scroller, threshold: 0.25 });

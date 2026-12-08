@@ -77,19 +77,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: #fff;
 }
 .names {
-  font-size: clamp(2.2rem, 11cqw, 2.8rem);
+  font-size: clamp(4rem, 24cqw, 6rem);
+  font-family: 'Great Vibes', cursive;
   font-weight: 400;
-  letter-spacing: 4px;
+  letter-spacing: 0;
   margin-top: 60px;
   line-height: 1.1;
-  animation: rise 1.2s .1s both cubic-bezier(.2, .7, .2, 1); /* единственото влизане на страницата */
+  animation: rise 1.2s .1s both cubic-bezier(.2, .7, .2, 1);
 }
 .and-text {
   display: block;
-  font-size: 1.1rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
   font-style: italic;
   letter-spacing: 2px;
-  margin: 6px 0;
+  margin: 8px 0;
 }
 .scroll-down {
   font-family: system-ui, sans-serif;
@@ -106,7 +108,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 
 .save-the-date-screen { justify-content: center; gap: 30px; }
-.intro-text { font-size: 1.05rem; line-height: 1.55; color: #5a5247; text-wrap: pretty; }
+.intro-text { font-size: 1.25rem; line-height: 1.55; color: #5a5247; text-wrap: pretty; }
 .save-the-date-graphic h2 {
   font-size: 3.5rem;
   letter-spacing: 6px;
@@ -117,15 +119,22 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .script-the { font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: var(--accent); display: block; }
 .date-large { font-size: 2rem; letter-spacing: 4px; color: var(--accent); }
 
+.save-the-date-graphic,
+.date-large {
+  position: relative;
+  top: 24px;
+}
+
 
 .invite-screen { justify-content: center; gap: 28px; }
 .photo-grid { display: flex; width: 100%; height: min(280px, 40cqh); gap: 8px; }
 .photo { flex: 1; background-size: cover; background-position: center; border-radius: 4px; }
 .photo-left { background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80'); }
 .photo-right { background-image: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80'); }
-.script-title { font-family: 'Great Vibes', cursive; font-size: 2.4rem; color: var(--accent); }
-.gold-subtitle { font-size: 1.4rem; font-weight: 400; letter-spacing: 2px; margin-bottom: 12px; color: var(--accent-dark); }
-.invite-content p { font-size: 1.05rem; line-height: 1.5; text-wrap: balance; }
+.script-title { font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: var(--accent); }
+.gold-subtitle { font-size: 1.5rem; font-weight: 400; letter-spacing: 2px; margin-bottom: 12px; color: var(--accent-dark); }
+.invite-content p { font-size: 1.25rem; line-height: 1.5; text-wrap: balance; }
+
 
 
 .location-screen { justify-content: center; gap: 12px; }
@@ -156,32 +165,54 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 
 .program-screen { justify-content: flex-start; gap: 12px; }
-.timeline { list-style: none; position: relative; width: 100%; margin-top: 16px; }
+.timeline {
+  --time-col: 72px;
+  --icon-col: 32px;
+  --col-gap: 8px;
+  list-style: none;
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  margin-top: 16px;
+  text-align: left;
+}
 .timeline::before {
   content: '';
   position: absolute;
-  inset: 0 auto 0 50%;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--time-col) + var(--col-gap) + var(--icon-col) / 2);
   width: 1px;
   background-color: var(--line);
 }
-.timeline-event { width: 50%; padding: 10px 15px; position: relative; font-size: 0.95rem; line-height: 1.35; }
-.timeline-event.left { text-align: right; left: 0; padding-right: 30px; }
-.timeline-event.right { text-align: left; left: 50%; padding-left: 30px; }
+.timeline-event {
+  display: grid;
+  grid-template-columns: var(--time-col) var(--icon-col) 1fr;
+  column-gap: var(--col-gap);
+  align-items: start;
+  padding: 12px 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.timeline-event .time {
+  font-size: 1.15rem;
+  line-height: var(--icon-col);
+  color: var(--accent-dark);
+  letter-spacing: 1px;
+  text-align: right;
+  white-space: nowrap;
+}
 .timeline-event .icon {
-  position: absolute;
-  top: 10px;
-  font-size: 1.2rem;
-  z-index: 2;
-  width: 30px;
-  height: 30px;
+  position: relative; /* над линията */
+  width: var(--icon-col);
+  height: var(--icon-col);
   display: grid;
   place-items: center;
+  font-size: 1.2rem;
   background-color: var(--screen-bg);
   border-radius: 50%;
 }
-.timeline-event.left .icon { right: -15px; }
-.timeline-event.right .icon { left: -15px; }
-.timeline-event .time { font-size: 1.15rem; color: var(--accent-dark); letter-spacing: 2px; display: block; }
+.timeline-event p { padding-top: 6px; }
 
 
 .countdown-screen {
@@ -210,6 +241,25 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .contacts a { text-decoration: none; border-bottom: 1px solid var(--line); }
 .footer-tag { position: absolute; bottom: 15px; font-size: 0.75rem; opacity: .6; }
 
+.screen:not(.cover-screen) {
+  min-height: auto;
+  padding-block: clamp(18px, 5cqh, 36px);
+}
+
+
+.screen.save-the-date-screen {
+  padding-bottom: calc(clamp(18px, 5cqh, 36px) + 24px);
+}
+
+.screen.countdown-screen {
+  min-height: 100cqh;
+  padding-block: 48px;
+}
+
+.screen.rsvp-screen {
+  min-height: 100cqh;
+  padding-bottom: 56px;
+}
 
 @media (max-width: 480px) {
   body { display: block; }
@@ -217,10 +267,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .phone-frame { width: 100%; height: 100dvh; border-radius: 0; padding: 0; box-shadow: none; }
   .scroll-container { border-radius: 0; }
   .screen { padding-inline: max(24px, env(safe-area-inset-left)); }
-
-  .timeline::before { left: 20px; }
-  .timeline-event,.timeline-event.left, .timeline-event.right { width: 100%; left: 0;text-align:left; padding: 10px 15px 10px 45px; }
-  .timeline-event.left .icon, .timeline-event.right .icon { left: 5px; right: auto; }
 }
 
 .js .screen:not(.cover-screen) > * {

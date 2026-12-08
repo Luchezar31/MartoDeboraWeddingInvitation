@@ -1,14 +1,10 @@
-from django.http import HttpResponse
-from django.shortcuts import render
+from django.urls import reverse_lazy
+from django.views.generic import CreateView
 
 from invitation.forms import WeddingGuestForm
 
-def invitationview(request):
-    form = WeddingGuestForm(request.POST or None)
 
-
-    context = {
-        'form': form
-    }
-
-    return render(request,'invitation.html',context=context)
+class WeddingInvitationPage(CreateView):
+    template_name = 'invitation.html'
+    form_class = WeddingGuestForm
+    success_url = reverse_lazy('invitation')
