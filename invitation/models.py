@@ -7,7 +7,7 @@ from invitation.choices import AttendingTextChoices
 class WeddingGuest(models.Model):
 
     full_name = models.CharField(
-        max_length=25,
+        max_length=50,
     )
 
     attending = models.CharField(

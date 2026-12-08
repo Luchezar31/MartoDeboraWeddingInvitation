@@ -13,9 +13,9 @@ class WeddingGuestForm(forms.ModelForm):
 
     def clean_full_name(self):
 
-        full_name = self.cleaned_data.get('full_name').strip()
+        full_name = ' '.join(self.cleaned_data.get('full_name').split())
         if WeddingGuest.objects.filter(full_name__iexact=full_name).exists():
-            raise forms.ValidationError('Вече сте записан! Благодаря ви')
+            raise forms.ValidationError('Вече сте записан!Ако желаете да смените нещо, позвънете на посочения телефонен номе. Благодарим ви!')
 
         return full_name
 
