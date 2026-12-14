@@ -21,3 +21,5 @@ class WeddingInvitationPage(SuccessMessageMixin,CreateView):
 
     def get_success_url(self):
         return f"{reverse('invitation')}#rsvp"
+
+    

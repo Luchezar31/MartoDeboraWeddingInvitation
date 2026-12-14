@@ -14,10 +14,15 @@ class WeddingGuestForm(forms.ModelForm):
     def clean_full_name(self):
 
         full_name = ' '.join(self.cleaned_data.get('full_name').split())
-        if WeddingGuest.objects.filter(full_name__iexact=full_name).exists():
-            raise forms.ValidationError('Вече сте записан!Ако желаете да смените нещо, позвънете на посочения телефонен номе. Благодарим ви!')
 
         return full_name
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if cleaned_data.get('attending') == AttendingTextChoices.NO and cleaned_data.get('dietary_restrictions'):
+            cleaned_data['dietary_restrictions'] = ''
+        return cleaned_data
+
 
     class Meta:
         model = WeddingGuest
@@ -28,7 +33,7 @@ class WeddingGuestForm(forms.ModelForm):
         }
         widgets = {
             'full_name': forms.TextInput(attrs={
-                'placeholder': 'Име и фамилия'
+                'placeholder': 'Име и фамилия',
             }),
             'dietary_restrictions': forms.Textarea(attrs={
                 'rows': 3,

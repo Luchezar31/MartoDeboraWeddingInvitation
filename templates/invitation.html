@@ -28,7 +28,7 @@
                     <h1 class="names">
                         <span class="names-intro">Сватбата на</span>
                         Мартин
-                        <span class="and-text">— И —</span>
+                        <span class="and-text" aria-hidden="true">— И —</span>
                         Дебора
                     </h1>
                 </div>
@@ -47,9 +47,9 @@
                     този специален ден.
                 </p>
                 <div class="save-the-date-graphic">
-                    <h2>SAVE</h2>
+                    <span class="save-word">SAVE</span>
                     <span class="script-the">the</span>
-                    <h2>DATE</h2>
+                    <span class="save-word">DATE</span>
                 </div>
                 <time class="date-large" datetime="2027-06-12">12/06/2027</time>
             </section>
@@ -63,7 +63,7 @@
                 </div>
                 <div class="invite-content">
                     <span class="script-title">Скъпи</span>
-                    <h3 class="gold-subtitle">Роднини и приятели</h3>
+                    <h2 class="gold-subtitle">Роднини и приятели</h2>
                     <p>Каним Ви да бъдете гости на сватбеното ни тържество и да споделите с нас нашия прекрасен
                         празник.</p>
                 </div>
@@ -85,12 +85,16 @@
             <section class="screen program-screen">
                 <h2 class="section-title">ПРОГРАМА</h2>
 
-                <ol class="timeline">
+                <ol class="timeline" role="list">
                     {% for event in events %}
                         <li class="timeline-event">
                             <time class="time">{{ event.time }}</time>
                             <span class="icon" aria-hidden="true">{{ event.icon }}</span>
-                            <p>{{ event.text }}</p>
+                            <p>
+                                {{ event.text }}
+                                {% if event.place %}<small class="place">{{ event.place }}</small>{% endif %}
+                            </p>
+                            
                         </li>
                     {% endfor %}
                 </ol>

@@ -137,7 +137,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .save-the-date-screen { justify-content: center; gap: 30px; }
 .intro-text { font-size: 1.25rem; line-height: 1.55; color: #5a5247; text-wrap: pretty; }
-.save-the-date-graphic h2 {
+
+.save-the-date-graphic {
+  font-weight: 300;
+}
+.save-word {
+  display: block;
   font-size: 3.5rem;
   letter-spacing: 6px;
   color: var(--accent);
@@ -241,6 +246,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border-radius: 50%;
 }
 .timeline-event p { padding-top: 6px; }
+
+.timeline-event .place {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--text-soft);
+}
 
 
 .countdown-screen {

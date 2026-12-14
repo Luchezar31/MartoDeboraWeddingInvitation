@@ -7,7 +7,7 @@
                 <p class="form-success" role="status">{{ message }}</p>
             {% endfor %}
         {% else %}
-            <form method="post" action="{% url 'invitation' %}#rsvp" class="wedding-form" id="rsvp-form" novalidate>
+            <form method="post" action="{% url 'invitation' %}#rsvp" class="wedding-form" id="rsvp-form" >
                 {% csrf_token %}
 
                 {% if form.non_field_errors %}
