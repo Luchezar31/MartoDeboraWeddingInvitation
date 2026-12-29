@@ -9,8 +9,8 @@ TOKEN_ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789'
 TOKEN_LENGTH = 12
 
 
-def generte_token():
-    return ''.join(secrets.choices(TOKEN_ALPHABET) for i in range(TOKEN_LENGTH))
+def generate_token():
+    return ''.join(secrets.choice(TOKEN_ALPHABET) for i in range(TOKEN_LENGTH))
 
 
 class WeddingGuest(models.Model):
@@ -28,7 +28,7 @@ class WeddingGuest(models.Model):
         max_length=TOKEN_LENGTH,
         unique=True,
         editable=False,
-        default=generte_token
+        default=generate_token
     )
 
     dietary_restrictions = models.TextField(
