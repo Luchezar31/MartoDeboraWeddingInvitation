@@ -5,8 +5,11 @@
   --text-soft: #776f62;
   --accent: #9b9075;
   --accent-dark: #8c8269;
+  --accent-strong: #6f6650;
+  --accent-strong-hover: #5a523f;  
+  --accent-text: #766c55;          
   --line: #d1c7b7;
-  --error: #b95c50;
+  --error: #a4382c;
 }
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -184,7 +187,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .location-card p { font-size: 1rem; margin: 10px 0 20px; color: var(--text-soft); }
 .btn-map {
   display: inline-block;
-  background-color: var(--accent);
+  background-color: var(--accent-strong);
   color: #fff;
   padding: 10px 20px;
   text-decoration: none;
@@ -192,7 +195,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   letter-spacing: 2px;
   border-radius: 2px;
   transition: background-color .2s;
-  &:hover { background-color: var(--accent-dark); }
+  &:hover { background-color: var(--accent-strong-hover); }
   &:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 3px; }
 }
 
@@ -230,7 +233,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .timeline-event .time {
   font-size: 1.15rem;
   line-height: var(--icon-col);
-  color: var(--accent-dark);
+  color: var(--accent-text);
   letter-spacing: 1px;
   text-align: right;
   white-space: nowrap;
@@ -276,11 +279,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 
 .rsvp-screen { justify-content: center; gap: 20px; padding-bottom: 56px; }
-.rsvp-heading { font-size: 1.25rem; letter-spacing: 1px; color: var(--accent-dark); text-wrap: balance; }
+.rsvp-heading { font-size: 1.25rem; letter-spacing: 1px; color: var(--accent-text); text-wrap: balance; }
 .rsvp-subtext { font-size: 0.95rem; margin: 15px 0; line-height: 1.4; }
 .contacts { font-size: 1rem; line-height: 1.6; }
 .contacts a { text-decoration: none; border-bottom: 1px solid var(--line); }
-.footer-tag { position: absolute; bottom: 15px; font-size: 0.75rem; opacity: .6; }
+.footer-tag { position: absolute; bottom: 15px; font-size: 0.75rem; opacity: .6; color: var(--text-soft);}
 
 .screen:not(.cover-screen) {
   min-height: auto;

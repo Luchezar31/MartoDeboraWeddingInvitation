@@ -18,26 +18,32 @@
     }
 
     const box = document.getElementById('countdown');
-    if (box) {
-        const target = new Date(box.dataset.target).getTime();
-        const el = (u) => box.querySelector(`[data-unit="${u}"]`);
+    const target = box ? new Date(box.dataset.target).getTime() : NaN;
+    if (!Number.isNaN(target)) {
         const pad = (n) => String(n).padStart(2, '0');
         const tagline = box.querySelector('[data-tagline]');
+        const units = Object.fromEntries(
+            ['days', 'hours', 'minutes', 'seconds'].map((u) => [u, box.querySelector(`[data-unit="${u}"]`)])
+        );
+        const show = (unit, value) => {
+            if (units[unit]) units[unit].textContent = pad(value);
+        };
 
         const tick = () => {
             const diff = target - Date.now();
             if (diff <= 0) {
-                ['days', 'hours', 'minutes', 'seconds'].forEach((u) => (el(u).textContent = '00'));
+                Object.keys(units).forEach((u) => show(u, 0));
                 if (tagline) tagline.textContent = 'Вече сме женени! Благодарим ви!';
                 return false;
             }
             const s = Math.floor(diff / 1000);
-            el('days').textContent = pad(Math.floor(s / 86400));
-            el('hours').textContent = pad(Math.floor((s % 86400) / 3600));
-            el('minutes').textContent = pad(Math.floor((s % 3600) / 60));
-            el('seconds').textContent = pad(s % 60);
+            show('days', Math.floor(s / 86400));
+            show('hours', Math.floor((s % 86400) / 3600));
+            show('minutes', Math.floor((s % 3600) / 60));
+            show('seconds', s % 60);
             return true;
         };
+
         if (tick()) {
             const id = setInterval(() => {
                 if (!tick()) clearInterval(id);
@@ -49,22 +55,32 @@
         e.currentTarget.closest('.screen').nextElementSibling?.scrollIntoView({behavior: 'smooth'});
     });
 
-
     const form = document.getElementById('rsvp-form');
     if (form) {
         const yesOnly = form.querySelectorAll('[data-yes-only]');
+        const status = form.elements.rsvp_status;
         const toggleYesOnly = () => {
-            const attending = form.elements.rsvp_status.value === 'YES';
+            const attending = status?.value === 'YES';
             yesOnly.forEach((el) => { el.hidden = !attending; });
         };
         form.addEventListener('change', toggleYesOnly);
         toggleYesOnly();
-        
+
+        const submitBtn = form.querySelector('.btn-submit');
+        const submitLabel = submitBtn?.textContent;
 
         form.addEventListener('submit', () => {
-            const btn = form.querySelector('.btn-submit');
-            btn.disabled = true;
-            btn.textContent = 'ИЗПРАЩАНЕ...';
+            if (!submitBtn) return;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'ИЗПРАЩАНЕ...';
+        });
+
+        // Връщане с „Назад": браузърът възстановява страницата от паметта с блокирания бутон
+        window.addEventListener('pageshow', (e) => {
+            if (!e.persisted || !submitBtn) return;
+            submitBtn.disabled = false;
+            submitBtn.textContent = submitLabel;
+            toggleYesOnly();
         });
     }
 

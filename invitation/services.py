@@ -3,7 +3,7 @@ from django.utils import timezone
 
 from invitation.models import WeddingGuest
 
-MAX_FAILED_ATTEMPTS = 10
+MAX_FAILED_ATTEMPTS = 3
 BLOCK_SECONDS = 15*60
 
 PREVIEW_BOT_MARKERS = (

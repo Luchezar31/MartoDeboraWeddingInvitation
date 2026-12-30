@@ -46,12 +46,12 @@
   max-width: 300px;
   border: 1px solid var(--accent);
   border-radius: 3px;
-  color: var(--accent-dark);
+  color: var(--accent-text);
   background: #fff;
 }
 .btn-submit {
   width: 100%;
-  background-color: var(--accent);
+  background-color: var(--accent-strong);
   color: #fff;
   border: none;
   padding: 11px 0;
@@ -62,7 +62,7 @@
   border-radius: 2px;
   margin-top: 6px;
   transition: background-color .2s;
-  &:hover:not(:disabled) { background-color: var(--accent-dark); }
+  &:hover:not(:disabled) { background-color: var(--accent-strong-hover); }
   &:disabled { opacity: .6; cursor: progress; }
   &:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
 }

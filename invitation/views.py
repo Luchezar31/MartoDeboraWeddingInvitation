@@ -46,8 +46,10 @@ class InvitationView(UpdateView):
             mark_accessed(self.guest)
 
         return super().dispatch(request,*args,**kwargs)
+
+    
     @staticmethod
-    def denied(request,status):
+    def _denied(request,status):
         return render(request,'denied.html',{'rate_limited':status == 429},status=status)
 
     def get_object(self,queryset=None):

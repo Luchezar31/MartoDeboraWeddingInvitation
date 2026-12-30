@@ -25,12 +25,6 @@ class WeddingGuestForm(forms.ModelForm):
         required=False,
     )
 
-    def clean_full_name(self):
-
-        full_name = ' '.join(self.cleaned_data.get('full_name').split())
-
-        return full_name
-
 
 
     class Meta:
