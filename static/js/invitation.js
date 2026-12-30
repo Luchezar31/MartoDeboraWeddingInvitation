@@ -52,14 +52,14 @@
 
     const form = document.getElementById('rsvp-form');
     if (form) {
-        const dietary = document.getElementById('dietary-field');
-        if (dietary) {
-            const toggleDietary = () => {
-                dietary.hidden = form.elements.attending.value === 'NO';
-            };
-            form.addEventListener('change', toggleDietary);
-            toggleDietary();
-        }
+        const yesOnly = form.querySelectorAll('[data-yes-only]');
+        const toggleYesOnly = () => {
+            const attending = form.elements.rsvp_status.value === 'YES';
+            yesOnly.forEach((el) => { el.hidden = !attending; });
+        };
+        form.addEventListener('change', toggleYesOnly);
+        toggleYesOnly();
+        
 
         form.addEventListener('submit', () => {
             const btn = form.querySelector('.btn-submit');

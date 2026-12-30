@@ -3,13 +3,27 @@ from django import forms
 from .choices import RsvpStatus
 from .models import WeddingGuest
 
-class WeddingGuestForm(forms.ModelForm):
-    attending = forms.ChoiceField(
-        label='Ще присъствате ли?',
-        choices=RsvpStatus.choices,
-        widget=forms.RadioSelect,
-    )
+MAX_GUESTS = 10
 
+ANSWER_CHOICES = [c for c in RsvpStatus.choices if c[0] != RsvpStatus.PENDING]
+
+
+
+class WeddingGuestForm(forms.ModelForm):
+    rsvp_status  = forms.ChoiceField(
+        label='Ще присъствате ли?',
+        choices=ANSWER_CHOICES,
+        widget=forms.RadioSelect,
+        error_messages={'required':"Моля, изберете отговор."}
+
+    )
+    confirmed_count = forms.TypedChoiceField(
+        label='Брой души',
+        choices=[('', 'Изберете')] + [(i, str(i)) for i in range(1, MAX_GUESTS + 1)],
+        coerce=int,
+        empty_value=None,
+        required=False,
+    )
 
     def clean_full_name(self):
 
@@ -17,28 +31,38 @@ class WeddingGuestForm(forms.ModelForm):
 
         return full_name
 
-    def clean(self):
-        cleaned_data = super().clean()
-        if cleaned_data.get('attending') == RsvpStatus.NO and cleaned_data.get('dietary_restrictions'):
-            cleaned_data['dietary_restrictions'] = ''
-        return cleaned_data
 
 
     class Meta:
         model = WeddingGuest
-        fields = ('guest_name', 'attending', 'dietary_restrictions')
+        fields = ('rsvp_status','confirmed_count', 'dietary_notes')
         labels = {
-            'full_name': 'Вашето име',
-            'dietary_restrictions': 'Хранителни предпочитания',
+            'dietary_notes': 'Хранителни предпочитания',
         }
         widgets = {
-            'full_name': forms.TextInput(attrs={
-                'placeholder': 'Име и фамилия',
-            }),
-            'dietary_restrictions': forms.Textarea(attrs={
+            'dietary_notes': forms.Textarea(attrs={
                 'rows': 3,
                 'placeholder': 'Алергии, вегетарианство и др. (незадължително)'
             }),
         }
 
-            
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.rsvp_status == RsvpStatus.PENDING:
+            self.initial['rsvp_status'] = None
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        status = cleaned_data.get('rsvp_status')
+
+        if status == RsvpStatus.YES and not cleaned_data.get('confirmed_count'):
+            self.add_error('confirmed_count', 'Моля, изберете колко души ще присъствате.')
+
+        if status == RsvpStatus.NO:
+            cleaned_data['confirmed_count'] = None
+            cleaned_data['dietary_notes'] = ''
+
+        return cleaned_data
+
+    
