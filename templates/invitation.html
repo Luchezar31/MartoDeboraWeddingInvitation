@@ -23,7 +23,7 @@
             <section class="screen cover-screen" data-cover>
                 <video class="cover-video" data-cover-video muted loop playsinline preload="auto"
                        aria-hidden="true">
-                    <source src="{% static 'video/cover.mp4' %}" type="video/mp4">
+                    <source src="{% static 'video/MicrosoftTeams-video.mp4' %}" type="video/mp4">
                 </video>
                 <div class="hero-content">
                     <h1 class="names">
@@ -57,11 +57,15 @@
 
 
             <section class="screen invite-screen">
-                <div class="photo-grid" data-carousel tabindex="0" role="region" aria-label="Снимки на младоженците">
-                    <div class="photo photo-left" role="img" aria-label="Снимка 1"></div>
-                    <div class="photo photo-right" role="img" aria-label="Снимка 2"></div>
-
-                </div>
+                {% if photos %}
+                    <div class="photo-grid" data-carousel tabindex="0" role="region" aria-label="Снимки на младоженците">
+                        {% for photo in photos %}
+                            <img class="photo" src="{% static photo.src %}" alt="{{ photo.alt }}"
+                                {% if photo.focus %}style="--focus: {{ photo.focus }}"{% endif %}
+                                {% if not forloop.first %}loading="lazy"{% endif %} decoding="async" draggable="false">
+                        {% endfor %}
+                    </div>
+                {% endif %}
                 <div class="invite-content">
                     <span class="script-title">Скъпи</span>
                     <h2 class="gold-subtitle">{{ guest.guest_name }}</h2>

@@ -98,8 +98,16 @@
     if (carousel && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const DURATION = 1500;
         const PAUSE = 3000;
-        let timer, frame;
+        const LABEL_PAUSE = 'Спри автоматичното превъртане на снимките';
+        const LABEL_PLAY = 'Пусни автоматичното превъртане на снимките';
+        const toggle = document.querySelector('[data-carousel-toggle]');
 
+        let timer, frame;
+        let userPaused = false;   
+        let hovering = false;     
+        let keyboarding = false;
+
+        const canRun = () => !userPaused && !hovering && !keyboarding;
         const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
         const stop = () => {
@@ -110,7 +118,7 @@
 
         const start = () => {
             stop();
-            timer = setTimeout(next, PAUSE);
+            if (canRun()) timer = setTimeout(next, PAUSE);
         };
 
         const next = () => {
@@ -118,7 +126,14 @@
             if (!second) return;
             const from = carousel.scrollLeft;
             const max = carousel.scrollWidth - carousel.clientWidth;
-            const to = from >= max - 2 ? 0 : Math.min(from + second.offsetLeft - first.offsetLeft, max);
+
+            if (from >= max - 2) {
+                carousel.scrollLeft = 0;  // връщане в началото без бързо превъртане през всички снимки
+                start();
+                return;
+            }
+
+            const to = Math.min(from + second.offsetLeft - first.offsetLeft, max);
             let begin;
 
             carousel.style.scrollSnapType = 'none';
@@ -136,6 +151,23 @@
         carousel.addEventListener('touchend', start);
         carousel.addEventListener('touchcancel', start);
         carousel.addEventListener('wheel', start, {passive: true});
+
+        carousel.addEventListener('pointerenter', () => { hovering = true; stop(); });
+        carousel.addEventListener('pointerleave', () => { hovering = false; start(); });
+
+        carousel.addEventListener('keydown', () => { keyboarding = true; stop(); });
+        carousel.addEventListener('focusout', () => { keyboarding = false; start(); });
+
+        if (toggle) {
+            toggle.hidden = false;
+            toggle.addEventListener('click', () => {
+                userPaused = !userPaused;
+                toggle.dataset.state = userPaused ? 'paused' : 'playing';
+                toggle.setAttribute('aria-label', userPaused ? LABEL_PLAY : LABEL_PAUSE);
+                if (userPaused) stop(); else start();
+            });
+        }
+
         start();
     }
 })();

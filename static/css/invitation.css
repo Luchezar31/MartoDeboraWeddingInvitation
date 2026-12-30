@@ -74,7 +74,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 
 .cover-screen {
-  background: #2b2722 url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;
+  background: #2b2722 url('../img/Image (2).jpg') center/cover no-repeat;
   color: #fff;
   overflow: hidden;
   isolation: isolate;
@@ -163,10 +163,56 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 
 .invite-screen { justify-content: center; gap: 28px; }
-.photo-grid { display: flex; width: 100%; height: min(280px, 40cqh); gap: 8px; }
-.photo { flex: 1; background-size: cover; background-position: center; border-radius: 4px; }
-.photo-left { background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80'); }
-.photo-right { background-image: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80'); }
+
+/* ===== Галерия със снимки (плъзгане наляво/надясно) ===== */
+.photo-grid {
+  --photo-width: 85%;
+  --photo-gap: 8px;
+
+  display: flex;
+  gap: var(--photo-gap);
+  width: 100%;
+  height: 380px;                    /* резервна стойност за браузъри без cqh */
+  height: min(380px, 50cqh);
+
+  /* първата и последната снимка застават в средата, а съседната се показва отстрани */
+  padding-inline: calc((100% - var(--photo-width)) / 2);
+  scroll-padding-inline: calc((100% - var(--photo-width)) / 2);
+
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;   /* не прехвърля плъзгането към страницата */
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar { display: none; }
+  &:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 4px; border-radius: 4px; }
+}
+
+.photo {
+  flex: 0 0 var(--photo-width);
+  width: var(--photo-width);
+  height: 100%;
+  display: block;
+  object-fit: cover;                /* подрязва снимката вместо да я разтяга */
+  object-position: var(--focus, center);
+  border-radius: 4px;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;         /* една снимка на плъзгане, без прескачане */
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Плъзгане с мишка на компютър (включва се от invitation.js) */
+@media (hover: hover) and (pointer: fine) {
+  .photo-grid { cursor: grab; }
+}
+.photo-grid.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
 .script-title { font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: var(--accent); }
 .gold-subtitle { font-size: 1.5rem; font-weight: 400; letter-spacing: 2px; margin-bottom: 12px; color: var(--accent-dark); }
 .invite-content p { font-size: 1.25rem; line-height: 1.5; text-wrap: balance; }
@@ -305,24 +351,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding-bottom: 56px;
 }
 
-.photo-grid {
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-}
-.photo-grid::-webkit-scrollbar { display: none; }
-.photo-grid .photo {
-  flex: 0 0 85%;
-  scroll-snap-align: start;
-}
-
 .screen.denied-screen {
   justify-content: center;
   gap: 20px;
   min-height: 100cqh;
 }
-
 
 @media (max-width: 480px) {
   body { display: block; }

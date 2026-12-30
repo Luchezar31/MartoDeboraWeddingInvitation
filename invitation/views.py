@@ -5,7 +5,7 @@ from django.utils.cache import add_never_cache_headers
 from django.views.generic import UpdateView
 
 from invitation.choices import RsvpStatus
-from invitation.context import PROGRAM_EVENTS
+from invitation.context import GALLERY_PHOTOS, PROGRAM_EVENTS
 from invitation.forms import WeddingGuestForm
 from invitation.services import (
     get_guest_by_token,
@@ -22,6 +22,7 @@ class InvitationView(UpdateView):
     template_name = 'invitation.html'
     form_class = WeddingGuestForm
     events = PROGRAM_EVENTS
+    images = GALLERY_PHOTOS
     context_object_name = 'guest'
 
     def dispatch(self, request, *args, **kwargs):
@@ -63,6 +64,7 @@ class InvitationView(UpdateView):
         answered = self.object.rsvp_status != RsvpStatus.PENDING
         editing = self.request.GET.get('edit') == '1'
         context['events'] = PROGRAM_EVENTS
+        context['photos'] = GALLERY_PHOTOS
         context['show_form'] = (not answered) or editing or bool(context['form'].errors)
         return context
 
