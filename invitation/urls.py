@@ -3,7 +3,8 @@ from django.urls import path
 from invitation import views
 
 urlpatterns = [
-    path('invite/',views.WeddingInvitationPage.as_view(),name='invitation')
+    path('invite/<slug:token>/',views.InvitationView.as_view(),name='invitation'),
+    path('invite/',views.InvitationView.as_view(),name='invitation-denied')
 ]
 
 
