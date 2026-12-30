@@ -94,80 +94,33 @@
         scroller.querySelectorAll('.screen').forEach((s) => io.observe(s));
     }
 
-    const carousel = document.querySelector('[data-carousel]');
-    if (carousel && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const DURATION = 1500;
-        const PAUSE = 3000;
-        const LABEL_PAUSE = 'Спри автоматичното превъртане на снимките';
-        const LABEL_PLAY = 'Пусни автоматичното превъртане на снимките';
-        const toggle = document.querySelector('[data-carousel-toggle]');
+    // Галерия: на телефон се плъзга с пръст (родно поведение на браузъра),
+    // а на компютър се влачи с мишка.
+    const gallery = document.querySelector('[data-carousel]');
+    if (gallery) {
+        let startX = 0;
+        let startScroll = 0;
+        let dragging = false;
 
-        let timer, frame;
-        let userPaused = false;   
-        let hovering = false;     
-        let keyboarding = false;
+        gallery.addEventListener('pointerdown', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            dragging = true;
+            startX = e.clientX;
+            startScroll = gallery.scrollLeft;
+            gallery.classList.add('is-dragging');
+            gallery.setPointerCapture(e.pointerId);
+        });
 
-        const canRun = () => !userPaused && !hovering && !keyboarding;
-        const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+        gallery.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            gallery.scrollLeft = startScroll - (e.clientX - startX);
+        });
 
-        const stop = () => {
-            clearTimeout(timer);
-            cancelAnimationFrame(frame);
-            carousel.style.scrollSnapType = '';
+        const endDrag = () => {
+            dragging = false;
+            gallery.classList.remove('is-dragging');
         };
-
-        const start = () => {
-            stop();
-            if (canRun()) timer = setTimeout(next, PAUSE);
-        };
-
-        const next = () => {
-            const [first, second] = carousel.children;
-            if (!second) return;
-            const from = carousel.scrollLeft;
-            const max = carousel.scrollWidth - carousel.clientWidth;
-
-            if (from >= max - 2) {
-                carousel.scrollLeft = 0;  // връщане в началото без бързо превъртане през всички снимки
-                start();
-                return;
-            }
-
-            const to = Math.min(from + second.offsetLeft - first.offsetLeft, max);
-            let begin;
-
-            carousel.style.scrollSnapType = 'none';
-            const step = (now) => {
-                begin ??= now;
-                const t = Math.min((now - begin) / DURATION, 1);
-                carousel.scrollLeft = from + (to - from) * ease(t);
-                if (t < 1) frame = requestAnimationFrame(step);
-                else start();
-            };
-            frame = requestAnimationFrame(step);
-        };
-
-        carousel.addEventListener('touchstart', stop, {passive: true});
-        carousel.addEventListener('touchend', start);
-        carousel.addEventListener('touchcancel', start);
-        carousel.addEventListener('wheel', start, {passive: true});
-
-        carousel.addEventListener('pointerenter', () => { hovering = true; stop(); });
-        carousel.addEventListener('pointerleave', () => { hovering = false; start(); });
-
-        carousel.addEventListener('keydown', () => { keyboarding = true; stop(); });
-        carousel.addEventListener('focusout', () => { keyboarding = false; start(); });
-
-        if (toggle) {
-            toggle.hidden = false;
-            toggle.addEventListener('click', () => {
-                userPaused = !userPaused;
-                toggle.dataset.state = userPaused ? 'paused' : 'playing';
-                toggle.setAttribute('aria-label', userPaused ? LABEL_PLAY : LABEL_PAUSE);
-                if (userPaused) stop(); else start();
-            });
-        }
-
-        start();
+        gallery.addEventListener('pointerup', endDrag);
+        gallery.addEventListener('pointercancel', endDrag);
     }
 })();

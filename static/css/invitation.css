@@ -50,7 +50,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   height: 100%;
   border-radius: 32px;
   overflow-y: auto;
-  scroll-snap-type: y proximity;
   scroll-behavior: smooth;
   overscroll-behavior: contain;
   scrollbar-width: none;
@@ -61,7 +60,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .screen {
   width: 100%;
   min-height: 100cqh;
-  scroll-snap-align: start;
   background-color: var(--screen-bg);
   position: relative;
   display: flex;
