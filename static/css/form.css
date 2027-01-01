@@ -89,7 +89,7 @@ fieldset.form-field label {
   cursor: pointer;
 }
 
-.wedding-form input[type="radio"] {
+.wedding-form :is(input[type="radio"], input[type="checkbox"]) {
   width: 18px;
   height: 18px;
   flex-shrink: 0;

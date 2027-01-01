@@ -35,7 +35,8 @@ class WeddingGuest(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
 
-    confirmed_count = models.PositiveSmallIntegerField(null=True, blank=True)
+    total_guests = models.PositiveSmallIntegerField(null=True, blank=True)
+    children_guests = models.PositiveSmallIntegerField('Брой деца',null=True,blank=True)
     dietary_notes = models.TextField(blank=True, default='')
     accessed_at = models.DateTimeField(null=True, blank=True)
 
@@ -44,4 +45,22 @@ class WeddingGuest(models.Model):
 
     def __str__(self):
         return self.guest_name
-    
+
+
+class Attendee(models.Model):
+    invitation = models.ForeignKey(
+        WeddingGuest,
+        on_delete=models.CASCADE,
+        related_name='attendees'
+    )
+
+    name = models.CharField(max_length=100)
+
+    is_attending=models.BooleanField('Ще присъства',null=True,blank=True)
+
+    class Meta:
+        ordering = ['pk']
+
+    def __str__(self):
+        return self.name
+

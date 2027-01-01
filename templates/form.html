@@ -11,13 +11,13 @@
                 {% endif %}
                 {% for field in form %}
                     {% if field.use_fieldset %}
-                        <fieldset class="form-field">
+                        <fieldset class="form-field" {% if field.name != "rsvp_status" %}data-yes-only{% endif %}>
                             <legend>{{ field.label }}</legend>
                             {{ field }}
                             {% if field.errors %}<span class="error" role="alert">{{ field.errors.0 }}</span>{% endif %}
                         </fieldset>
                     {% else %}
-                        <div class="form-field" {% if field.name == "confirmed_count" or field.name == "dietary_notes" %}data-yes-only{% endif %}>
+                        <div class="form-field" {% if field.name != "rsvp_status" %}data-yes-only{% endif %}>
                             <label for="{{ field.id_for_label }}">{{ field.label }}</label>
                             {{ field }}
                             {% if field.errors %}<span class="error" role="alert">{{ field.errors.0 }}</span>{% endif %}
@@ -30,7 +30,11 @@
             <div class="form-success" role="status">
                 {% if guest.rsvp_status == 'YES' %}
                     <p>Благодарим ви, че потвърдихте присъствие!</p>
-                    {% if guest.confirmed_count %}<p>Брой души: {{ guest.confirmed_count }}</p>{% endif %}
+
+                    {% for attendee in guest.attendees.all %}
+                        <p>{{ attendee.name }}: {% if attendee.is_attending %}ще присъства{% else %}няма да присъства{% endif %}</p>
+                    {% endfor %}
+                    {% if guest.children_count %}<p>Брой деца: {{ guest.children_guests }}</p>{% endif %}
                     {% if guest.dietary_notes %}<p>Хранителни предпочитания: {{ guest.dietary_notes|linebreaksbr }}</p>{% endif %}
                 {% else %}
                     <p>Съжаляваме, че няма да можете да присъствате. Благодарим ви, че ни отговорихте!</p>

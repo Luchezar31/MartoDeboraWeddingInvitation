@@ -62,6 +62,8 @@ class InvitationView(UpdateView):
     def get_context_data(self,**kwargs):
         context = super().get_context_data(**kwargs)
         answered = self.object.rsvp_status != RsvpStatus.PENDING
+        if self.object.attendees.filter(is_attending=None).exists():
+            answered = False
         editing = self.request.GET.get('edit') == '1'
         context['events'] = PROGRAM_EVENTS
         context['photos'] = GALLERY_PHOTOS
